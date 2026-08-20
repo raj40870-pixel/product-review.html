@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProductHive - Star Rated</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">ProductHive</a>
+            <div class="d-flex text-white small">
+                <a href="index.html" class="px-2 text-white-50 text-decoration-none">Home</a>
+                <a href="products.html" class="px-2 text-white-50 text-decoration-none">Products</a>
+                <span class="px-2 border-bottom border-white">Star Rated</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <h3 class="fw-bold mb-4 border-bottom pb-2">Star Rated Products</h3>
+
+        <div id="top-rated-container">
+            </div>
+
+        <div id="most-popular-container" class="mt-4">
+            </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0 small">© 2026 ProductHive. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Data same wahi hai jo teacher ne diya hai
+        const products = [
+            { id: 1, name: "Smart Watch", category: "Electronics", price: "2999", rating: "4.5", type: "standard" },
+            { id: 2, name: "Wireless Earbuds", category: "Accessories", price: "1999", rating: "4.2", type: "popular" },
+            { id: 3, name: "Gaming Mouse", category: "Gaming", price: "1499", rating: "4.6", type: "top-rated" },
+            { id: 4, name: "Bluetooth Speaker", category: "Audio", price: "2499", rating: "4.4", type: "standard" }
+        ];
+
+        function loadStarRated() {
+            const topRatedBox = document.getElementById('top-rated-container');
+            const popularBox = document.getElementById('most-popular-container');
+
+            // Find Top Rated (Gaming Mouse)
+            const topProduct = products.find(p => p.type === 'top-rated');
+            topRatedBox.innerHTML = `
+                <div class="card border-warning shadow-sm overflow-hidden mb-4">
+                    <div class="bg-warning p-2 fw-bold text-center">🥇 TOP RATED PRODUCT</div>
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold">${topProduct.name}</h4>
+                        <p class="mb-2"><strong>Star Rating:</strong> ${topProduct.rating} ⭐⭐⭐⭐⭐</p>
+                        <p class="text-muted small">The highest rated product based on customer reviews and industrial standards.</p>
+                    </div>
+                </div>
+            `;
+
+            // Find Most Popular (Wireless Earbuds)
+            const popularProduct = products.find(p => p.type === 'popular');
+            popularBox.innerHTML = `
+                <div class="card border-danger shadow-sm overflow-hidden mb-4">
+                    <div class="bg-danger text-white p-2 fw-bold text-center">🔥 MOST POPULAR PRODUCT</div>
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold">${popularProduct.name}</h4>
+                        <p class="text-danger fw-bold mb-1">Loved by the young generation!</p>
+                        <p class="text-muted small">This product is trending on Amazon and has high industrial demand due to its style and features.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Run function on load
+        window.onload = loadStarRated;
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

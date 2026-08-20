@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProductHive - Our Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#" onclick="showProductList()">ProductHive</a>
+            <div class="d-flex text-white small">
+                <span class="px-2" style="cursor:pointer" onclick="window.location.reload()">Home</span>
+                <span class="px-2 border-bottom border-white" style="cursor:pointer" onclick="showProductList()">Products</span>
+                <span class="px-2 text-white-50">Star Rated</span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="product-list-section" class="container py-4">
+        <h3 class="fw-bold mb-4">Our Products</h3>
+        <div id="product-container">
+            </div>
+    </div>
+
+    <div id="product-details-section" class="container py-4 d-none">
+        <h3 class="fw-bold mb-4">Product Details</h3>
+        <div class="card shadow-sm border-0 p-4">
+            <div id="details-content">
+                </div>
+            <button class="btn btn-primary mt-4 fw-bold" onclick="showProductList()">Back to Products</button>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0 small">© 2026 ProductHive. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 1. Teacher dwara diya gaya Data (Array of Objects)
+        const products = [
+            { id: 1, name: "Smart Watch", category: "Electronics", price: "₹2999", rating: "4.5" },
+            { id: 2, name: "Wireless Earbuds", category: "Accessories", price: "₹1999", rating: "4.2" },
+            { id: 3, name: "Gaming Mouse", category: "Gaming", price: "₹1499", rating: "4.6" },
+            { id: 4, name: "Bluetooth Speaker", category: "Audio", price: "₹2499", rating: "4.4" }
+        ];
+
+        // 2. Function to Display Product List (Screenshot 2 jaisa)
+        function displayProducts() {
+            const container = document.getElementById('product-container');
+            container.innerHTML = ''; // Pehle clear karo
+
+            products.forEach(product => {
+                const card = `
+                    <div class="card shadow-sm border-0 mb-3 p-2">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">${product.name}</h5>
+                            <p class="mb-1 text-secondary"><strong>Category:</strong> ${product.category}</p>
+                            <p class="mb-3 text-secondary"><strong>Price:</strong> ${product.price}</p>
+                            <button class="btn btn-primary w-100 fw-bold" onclick="viewDetails(${product.id})">View Details</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // 3. Function to View Single Product Details (Screenshot 3 & 4 jaisa)
+        function viewDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            const detailsContent = document.getElementById('details-content');
+
+            detailsContent.innerHTML = `
+                <p class="fs-5"><strong>ID:</strong> ${product.id}</p>
+                <p class="fs-5"><strong>Name:</strong> ${product.name}</p>
+                <p class="fs-5"><strong>Category:</strong> ${product.category}</p>
+                <p class="fs-5"><strong>Price:</strong> ${product.price}</p>
+                <p class="fs-5"><strong>Rating:</strong> ${product.rating} ⭐</p>
+            `;
+
+            // Sections toggle karo
+            document.getElementById('product-list-section').classList.add('d-none');
+            document.getElementById('product-details-section').classList.remove('d-none');
+            window.scrollTo(0,0);
+        }
+
+        // 4. Function to Go Back
+        function showProductList() {
+            document.getElementById('product-list-section').classList.remove('d-none');
+            document.getElementById('product-details-section').classList.add('d-none');
+        }
+
+        // Page load hote hi products dikhao
+        displayProducts();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

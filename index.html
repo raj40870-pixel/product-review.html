@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProductHive - Product Review</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .nav-link { cursor: pointer; color: rgba(255,255,255,0.7) !important; }
+        .nav-link.active { color: #fff !important; border-bottom: 2px solid white; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .product-card { transition: transform 0.2s, box-shadow 0.2s; border-radius: 12px; overflow: hidden; border: none; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important; }
+        .product-img { width: 100%; height: 200px; object-fit: cover; background: #f8f9fa; }
+        .star-text { color: #ffc107; font-size: 1.1rem; }
+        .details-img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; background: #f8f9fa; padding: 20px; }
+        .star-card-top { border-left: 5px solid #ffc107 !important; }
+        .star-card-pop { border-left: 5px solid #dc3545 !important; }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand navbar-dark bg-primary sticky-top shadow-sm">
+        <div class="container-fluid">
+            <span class="navbar-brand fw-bold" onclick="showSection('home')" style="cursor:pointer">🛒 ProductHive</span>
+            <div class="navbar-nav ms-auto small">
+                <a class="nav-link active" id="nav-home" onclick="showSection('home')">Home</a>
+                <a class="nav-link" id="nav-products" onclick="showSection('products')">Products</a>
+                <a class="nav-link" id="nav-star" onclick="showSection('star-rated')">⭐ Star Rated</a>
+            </div>
+        </div>
+    </nav>
+    <div id="home" class="section active">
+        <div class="bg-white text-center">
+            <img src="amzon.jpg" width="100%" height="400" style="object-fit: cover; display: block; margin: 0 auto;">
+        </div>
+        <div class="container mt-4 px-4">
+            <h4 class="fw-bold text-center">Introduction</h4>
+            <p class="text-muted" style="text-align: justify;">On our platform we conduct industry reviews and analysis of Amazon's best-selling products. Amazon is a global leader in e-commerce.</p>
+        </div>
+        <div class="container py-3">
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-5">
+                    <div class="card shadow-sm border-0 py-4 text-center">
+                        <div class="card-body">
+                            <h5>📦 Explore Products</h5>
+                            <p class="text-muted small">Click here to review our products.</p>
+                            <button class="btn btn-primary px-5 fw-bold" onclick="showSection('products')">View Products</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card shadow-sm border-0 py-4 text-center">
+                        <div class="card-body">
+                            <h5>⭐ Top Rated Products</h5>
+                            <p class="text-muted small">Check products loved by users.</p>
+                            <button class="btn btn-success px-5 fw-bold" onclick="showSection('star-rated')">View Star Rated</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="products" class="section container py-4">
+        <h3 class="fw-bold mb-4">🛍️ Our Products</h3>
+        <div id="product-list" class="row g-4"></div>
+    </div>
+    <div id="details" class="section container py-4">
+        <h3 class="fw-bold mb-4">📋 Product Details</h3>
+        <div class="card shadow-sm border-0 p-4" id="details-card"></div>
+    </div>
+    <div id="star-rated" class="section container py-4">
+        <h3 class="fw-bold mb-4 border-bottom pb-2">⭐ Star Rated Products</h3>
+        <div id="star-content"></div>
+    </div>
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0 small">© 2026 ProductHive. All rights reserved.</p>
+    </footer>
+    <script>
+        const productData = [
+            { id: 1, name: "Smart Watch", category: "Electronics", price: "₹2,999", rating: "4.5", reviews: 1240, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop", desc: "Premium smart watch with heart rate monitor, GPS, and 7-day battery life. Compatible with Android and iOS." },
+            { id: 2, name: "Wireless Earbuds", category: "Accessories", price: "₹1,999", rating: "4.2", reviews: 3560, popular: true, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop", desc: "True wireless earbuds with active noise cancellation, 30hr battery, and IPX5 water resistance." },
+            { id: 3, name: "Gaming Mouse", category: "Gaming", price: "₹1,499", rating: "4.6", reviews: 2100, top: true, image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=300&fit=crop", desc: "High-precision gaming mouse with 16000 DPI sensor, RGB lighting, and 6 programmable buttons." },
+            { id: 4, name: "Bluetooth Speaker", category: "Audio", price: "₹2,499", rating: "4.4", reviews: 890, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop", desc: "360 degree portable bluetooth speaker with 20W output, 12hr playtime, and IPX7 waterproof design." }
+        ];
+        function starsHTML(r) {
+            const full = Math.floor(r), half = r%1>=0.5?1:0, empty = 5-full-half;
+            return '★'.repeat(full)+(half?'½':'')+'☆'.repeat(empty);
+        }
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            if (sectionId !== 'details') { const navId = sectionId === 'star-rated' ? 'star' : sectionId; const navEl = document.getElementById('nav-' + navId); if (navEl) navEl.classList.add('active'); }
+            if (sectionId === 'products') renderList();
+            if (sectionId === 'star-rated') renderStar();
+            window.scrollTo(0, 0);
+        }
+        function renderList() {
+            document.getElementById('product-list').innerHTML = productData.map(p => `
+                <div class="col-sm-6 col-lg-3">
+                    <div class="card product-card shadow-sm h-100">
+                        <img src="${p.image}" class="product-img" alt="${p.name}" onerror="this.src='https://placehold.co/400x200?text=${encodeURIComponent(p.name)}'">
+                        <div class="card-body d-flex flex-column">
+                            ${p.top ? '<span class="badge bg-warning text-dark mb-1">🥇 Top Rated</span>' : ''}
+                            ${p.popular ? '<span class="badge bg-danger text-white mb-1">🔥 Most Popular</span>' : ''}
+                            <h5 class="fw-bold mb-1">${p.name}</h5>
+                            <p class="text-muted small mb-1">📁 ${p.category}</p>
+                            <p class="star-text mb-1">${starsHTML(parseFloat(p.rating))} <span class="text-muted small">(${p.reviews})</span></p>
+                            <p class="fw-bold text-primary fs-5 mb-3">${p.price}</p>
+                            <button class="btn btn-primary w-100 fw-bold mt-auto" onclick="viewSingle(${p.id})">View Details</button>
+                        </div>
+                    </div>
+                </div>`).join('');
+        }
+        function viewSingle(id) {
+            const p = productData.find(x => x.id === id);
+            document.getElementById('details-card').innerHTML = `
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-5 text-center">
+                        <img src="${p.image}" class="details-img shadow-sm" alt="${p.name}" onerror="this.src='https://placehold.co/400x320?text=${encodeURIComponent(p.name)}'">
+                    </div>
+                    <div class="col-md-7">
+                        ${p.top ? '<span class="badge bg-warning text-dark mb-2">🥇 Top Rated</span>' : ''}
+                        ${p.popular ? '<span class="badge bg-danger text-white mb-2">🔥 Most Popular</span>' : ''}
+                        <h3 class="fw-bold">${p.name}</h3>
+                        <p class="star-text fs-5">${starsHTML(parseFloat(p.rating))} <span class="text-muted small fs-6">${p.rating}/5 (${p.reviews} reviews)</span></p>
+                        <hr>
+                        <p><strong>📁 Category:</strong> ${p.category}</p>
+                        <p><strong>💰 Price:</strong> <span class="text-primary fw-bold fs-5">${p.price}</span></p>
+                        <p><strong>📝 Description:</strong> ${p.desc}</p>
+                        <button class="btn btn-outline-secondary mt-2" onclick="showSection('products')">← Back to Products</button>
+                    </div>
+                </div>`;
+            showSection('details');
+        }
+        function renderStar() {
+            const top = productData.find(p => p.top), pop = productData.find(p => p.popular);
+            document.getElementById('star-content').innerHTML = `
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card shadow-sm star-card-top h-100">
+                            <div class="card-header bg-warning text-dark fw-bold text-center fs-5">🥇 Top Rated Product</div>
+                            <img src="${top.image}" style="height:220px; object-fit:cover;" onerror="this.src='https://placehold.co/400x220?text=${encodeURIComponent(top.name)}'">
+                            <div class="card-body">
+                                <h4 class="fw-bold">${top.name}</h4>
+                                <p class="star-text fs-5">${starsHTML(parseFloat(top.rating))} ${top.rating}/5</p>
+                                <p class="text-muted small">${top.desc}</p>
+                                <p class="fw-bold text-primary">${top.price}</p>
+                                <button class="btn btn-warning fw-bold w-100" onclick="viewSingle(${top.id})">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card shadow-sm star-card-pop h-100">
+                            <div class="card-header bg-danger text-white fw-bold text-center fs-5">🔥 Most Popular Product</div>
+                            <img src="${pop.image}" style="height:220px; object-fit:cover;" onerror="this.src='https://placehold.co/400x220?text=${encodeURIComponent(pop.name)}'">
+                            <div class="card-body">
+                                <h4 class="fw-bold">${pop.name}</h4>
+                                <p class="star-text fs-5">${starsHTML(parseFloat(pop.rating))} ${pop.rating}/5</p>
+                                <p class="text-muted small">${pop.desc}</p>
+                                <p class="fw-bold text-primary">${pop.price}</p>
+                                <button class="btn btn-danger fw-bold w-100" onclick="viewSingle(${pop.id})">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+    </script>
+</body>
+</html>
